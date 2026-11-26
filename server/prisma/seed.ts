@@ -31,6 +31,7 @@ async function seedMenu() {
   let dishCount = 0;
 
   for (const [ci, cat] of MENU.entries()) {
+    console.log(`[${ci + 1}/${MENU.length}] Seeding category: "${cat.name}" (${cat.dishes.length} dishes)...`);
     const category = await prisma.menuCategory.upsert({
       where: { slug: cat.slug },
       create: {
@@ -93,6 +94,7 @@ async function seedGallery() {
   const items = (sources as { slug: string; alt: string; caption: string; category: GalleryCategory; gallery: boolean }[]).filter(
     (s) => s.gallery,
   );
+  console.log(`Seeding gallery: ${items.length} photos...`);
   for (const [i, s] of items.entries()) {
     const m = manifest[s.slug];
     if (!m) throw new Error(`Missing generated image for ${s.slug}`);
@@ -217,6 +219,7 @@ async function seedTestimonials() {
   ];
 
   let added = 0;
+  console.log(`Seeding testimonials: ${reviews.length} reviews...`);
   for (const r of reviews) {
     const existing = await prisma.testimonial.findFirst({
       where: { authorName: r.authorName, reviewText: r.reviewText },

@@ -15,8 +15,8 @@ export async function fetchApi<T>(path: string, init?: RequestInit): Promise<T |
     : `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 
   try {
-    // Prevent unhandled 5-second connection hangs when backend is unreachable or booting
-    const signal = init?.signal ?? AbortSignal.timeout(400);
+    // Allow up to 8 seconds for remote cloud database responses (e.g. cross-continental Supabase pooler)
+    const signal = init?.signal ?? AbortSignal.timeout(8000);
     const res = await fetch(url, { ...init, signal });
     if (!res.ok) return null;
     const body = (await res.json()) as ApiResponse<T>;
