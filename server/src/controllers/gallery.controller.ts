@@ -9,8 +9,13 @@ const querySchema = z.object({
 });
 
 export async function handleGetGallery(req: Request, res: Response) {
-  const raw = (req.query.category as string | undefined)?.toUpperCase();
-  const parsed = querySchema.safeParse({ category: raw || undefined });
+  // `?category=a&category=b` arrives as an array and `?category[x]=1` as an object:
+  // only a single string is a valid category.
+  const value = req.query.category;
+  if (value !== undefined && typeof value !== "string") {
+    return sendFail(res, 400, "invalid_category", "Unknown gallery category.");
+  }
+  const parsed = querySchema.safeParse({ category: value?.toUpperCase() || undefined });
   if (!parsed.success) {
     return sendFail(res, 400, "invalid_category", "Unknown gallery category.");
   }

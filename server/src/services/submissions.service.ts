@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { db } from "../lib/db";
 import { restaurantInstant } from "../lib/time";
 import type { ContactInput, ReservationInput } from "../lib/validation";
@@ -45,6 +46,22 @@ export async function createReservationRequest(input: ReservationInput, ipHash: 
     select: { id: true, status: true },
   });
   return { ...row, duplicate: false, startsAt: restaurantInstant(input.date, input.time).toISOString() };
+}
+
+/** Opaque reference shaped like a Prisma cuid ("c" + 24 base-36 chars). */
+function opaqueRef(): string {
+  const bytes = randomBytes(24);
+  let out = "c";
+  for (const b of bytes) out += (b % 36).toString(36);
+  return out;
+}
+
+/**
+ * What the public API returns for a reservation request. A duplicate never echoes
+ * the existing booking's id or status: both cases look like a new PENDING request.
+ */
+export function publicReservationReceipt(result: { id: string; duplicate: boolean }): { id: string; status: "PENDING" } {
+  return { id: result.duplicate ? opaqueRef() : result.id, status: "PENDING" };
 }
 
 export async function createContactEnquiry(input: ContactInput, ipHash: string) {

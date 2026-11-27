@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { asyncHandler } from "../lib/async-handler";
 import {
   handleGetCategoryBySlug,
   handleGetFeaturedDishes,
@@ -9,11 +10,11 @@ import {
 
 const router = Router();
 
-router.get("/", handleGetMenu);
-router.get("/categories", handleListCategories);
-router.get("/categories/:slug", handleGetCategoryBySlug);
-router.get("/featured", handleGetFeaturedDishes);
-router.get("/search", handleSearchDishes);
+router.get("/", asyncHandler(handleGetMenu));
+router.get("/categories", asyncHandler(handleListCategories));
+router.get("/categories/:slug", asyncHandler(handleGetCategoryBySlug));
+router.get("/featured", asyncHandler(handleGetFeaturedDishes));
+router.get("/search", asyncHandler(handleSearchDishes));
 
 export default router;
 

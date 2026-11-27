@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import type { Request, Response } from "express";
+import { MIN_SALT_LENGTH, isProductionEnv } from "../config/env";
+import { resolvedClientIp } from "./client-ip";
 import type { FieldErrors } from "./validation";
 
 export type ApiError = { code: string; message: string; fields?: FieldErrors };
@@ -34,27 +36,25 @@ export function sendFail(
   });
 }
 
+/**
+ * The client IP resolved by the `trustedProxy` middleware (see lib/client-ip.ts).
+ * X-Forwarded-For / X-Real-IP are never read: any caller can set them.
+ */
 export function getClientIp(req: Request): string {
-  const forwarded = req.headers["x-forwarded-for"];
-  if (typeof forwarded === "string") {
-    return forwarded.split(",")[0].trim();
-  }
-  if (Array.isArray(forwarded) && forwarded.length > 0) {
-    return forwarded[0].trim();
-  }
-  return (req.headers["x-real-ip"] as string) || req.socket.remoteAddress || "unknown";
+  return resolvedClientIp(req);
 }
 
 /**
  * Salted hash so rate limiting works without storing raw IPs.
- * In production, RATE_LIMIT_SALT must be explicitly set to a high-entropy secret.
+ * In production, RATE_LIMIT_SALT must be explicitly set to a high-entropy secret
+ * (also enforced at startup by config/env.ts).
  * In development / test, a fixed development salt is used if unspecified.
  */
 export function hashIp(ip: string): string {
-  const isProduction = process.env.NODE_ENV === "production";
-  const salt = process.env.RATE_LIMIT_SALT;
+  const isProduction = isProductionEnv();
+  const salt = process.env.RATE_LIMIT_SALT?.trim();
 
-  if (isProduction && (!salt || salt === "sampann" || salt.length < 16)) {
+  if (isProduction && (!salt || salt === "sampann" || salt.length < MIN_SALT_LENGTH)) {
     throw new Error(
       "Configuration error: RATE_LIMIT_SALT must be configured with a strong secret (at least 16 characters) in production.",
     );

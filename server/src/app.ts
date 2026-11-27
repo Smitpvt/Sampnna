@@ -1,17 +1,19 @@
 import cors from "cors";
 import express from "express";
+import { type ServerEnv, loadEnv } from "./config/env";
+import { trustedProxy } from "./lib/client-ip";
 import { errorHandler } from "./middleware/error.middleware";
 import apiRouter from "./routes";
 
-export function createApp() {
+export function createApp(env: ServerEnv = loadEnv()) {
   const app = express();
 
-  const allowedOrigins = process.env.CORS_ORIGIN
-    ? process.env.CORS_ORIGIN.split(",")
-        .map((o) => o.trim())
-        .filter((o) => o.length > 0 && o !== "*")
-    : ["http://localhost:3000", "http://127.0.0.1:3000"];
+  // Never derive the client IP from X-Forwarded-For: see lib/client-ip.ts.
+  app.set("trust proxy", false);
+  app.disable("x-powered-by");
 
+  // Browsers reach the API through the same-origin Next.js `/api` rewrite, so CORS
+  // is only a fallback for local development. No cookies are used: no credentials.
   app.use(
     cors({
       origin: (origin, callback) => {
@@ -19,22 +21,31 @@ export function createApp() {
         if (!origin) {
           return callback(null, true);
         }
-        if (allowedOrigins.includes(origin)) {
+        if (env.corsOrigins.includes(origin)) {
           return callback(null, true);
         }
         // Disallowed origin: deny by omitting CORS response headers
         return callback(null, false);
       },
-      credentials: true,
+      methods: ["GET", "POST"],
+      credentials: false,
     }),
   );
 
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("X-Frame-Options", "SAMEORIGIN");
+    res.setHeader("X-Frame-Options", "DENY");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    // JSON only: nothing from the API may load scripts, styles or be framed.
+    res.setHeader("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+    if (env.isProduction) {
+      res.setHeader("Strict-Transport-Security", "max-age=31536000");
+    }
     next();
   });
+
+  app.use(trustedProxy({ secret: env.proxySecret, requireProxy: env.requireProxy }));
 
   app.use(express.json({ limit: "16kb" }));
 
@@ -48,4 +59,3 @@ export function createApp() {
 
   return app;
 }
-

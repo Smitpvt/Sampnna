@@ -3,7 +3,7 @@ import { getClientIp, hashIp, sendFail, sendOk } from "../lib/http";
 import { logger } from "../lib/logger";
 import { MIN_FILL_MS, burstLimit } from "../lib/rate-limit";
 import { fieldErrors, reservationSchema } from "../lib/validation";
-import { createReservationRequest, recentSubmissionCount } from "../services/submissions.service";
+import { createReservationRequest, publicReservationReceipt, recentSubmissionCount } from "../services/submissions.service";
 
 export async function handleCreateReservation(req: Request, res: Response) {
   const ipHash = hashIp(getClientIp(req));
@@ -45,8 +45,10 @@ export async function handleCreateReservation(req: Request, res: Response) {
     }
 
     const result = await createReservationRequest(parsed.data, ipHash);
-    logger.info("reservation_created", { id: result.id });
-    return sendOk(res, { id: result.id, status: result.status, duplicate: result.duplicate }, 201);
+    logger.info(result.duplicate ? "reservation_duplicate" : "reservation_created", { id: result.id });
+    // Same public response for new and duplicate requests, so nobody can learn from it
+    // whether a given email already has a booking for a slot, or that booking's status.
+    return sendOk(res, publicReservationReceipt(result), 201);
   } catch (err) {
     logger.error("reservation_save_failed", err);
     return sendFail(res, 500, "server_error", "Something went wrong on our side. Please try again, or call us.");
