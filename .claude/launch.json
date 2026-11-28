@@ -8,6 +8,12 @@
       "port": 3000
     },
     {
+      "name": "sampann-client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:client"],
+      "port": 3000
+    },
+    {
       "name": "sampann-prod",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "start", "--", "-p", "3001"],

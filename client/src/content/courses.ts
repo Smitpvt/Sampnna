@@ -22,7 +22,7 @@ export const COURSES: Course[] = [
   {
     slug: "starters",
     name: "Starters",
-    categories: ["indian-appetizer", "tandoor-temptation", "oriental-starter", "steamed", "continental-starter"],
+    categories: ["indian-appetizer", "tandoor-temptation", "oriental-starter", "dim-sums-and-momos", "continental-starter"],
     image: "kebab-skewer",
     focus: "50% 40%",
   },
@@ -42,7 +42,7 @@ export const COURSES: Course[] = [
   {
     slug: "maharashtrian-specials",
     name: "Maharashtrian Specials",
-    categories: ["maharashtrian-thali", "tawa-special"],
+    categories: ["coastal-appetizers", "flavours-of-the-konkan", "sampann-special-thalis"],
     image: "seafood-thali",
     focus: "50% 52%",
   },
@@ -56,7 +56,7 @@ export const COURSES: Course[] = [
   {
     slug: "desserts-and-drinks",
     name: "Desserts & Drinks",
-    categories: ["desserts", "mocktail", "milkshake", "beverages"],
+    categories: ["desserts", "mocktail", "milkshake", "hot-beverages", "cold-beverages"],
     image: "sizzling-brownie",
     focus: "62% 50%",
     inset: { image: "mocktail-still", focus: "50% 40%" },

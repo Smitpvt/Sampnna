@@ -48,6 +48,7 @@ async function seedMenu() {
         image: imageSrc(cat.image),
         imageAlt: imageAlt(cat.image),
         displayOrder: ci,
+        isActive: true,
       },
     });
 
@@ -68,6 +69,7 @@ async function seedMenu() {
         tags: d.tags ?? [],
         allergens: d.allergens ?? [],
         isFeatured: d.featured ?? false,
+        isAvailable: true,
         displayOrder: di,
       };
       const dish = await prisma.dish.upsert({ where: { slug }, create: { slug, ...data }, update: data });
@@ -87,7 +89,17 @@ async function seedMenu() {
       dishCount++;
     }
   }
-  console.log(`Menu: ${MENU.length} categories, ${dishCount} dishes`);
+
+  // Sections and dishes dropped from the printed menu are hidden, not deleted.
+  const hiddenCategories = await prisma.menuCategory.updateMany({
+    where: { slug: { notIn: MENU.map((c) => c.slug) }, isActive: true },
+    data: { isActive: false },
+  });
+  const hiddenDishes = await prisma.dish.updateMany({
+    where: { slug: { notIn: [...seen] }, isAvailable: true },
+    data: { isAvailable: false },
+  });
+  console.log(`Menu: ${MENU.length} categories, ${dishCount} dishes (hid ${hiddenCategories.count} old categories, ${hiddenDishes.count} old dishes)`);
 }
 
 async function seedGallery() {
