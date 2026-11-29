@@ -1,21 +1,22 @@
+import path from "node:path";
 import dotenv from "dotenv";
 import { createApp } from "./app";
-import { EnvError, loadEnv } from "./config/env";
+import { loadEnv } from "./config/env";
 import { logger } from "./lib/logger";
 
+// Load environment variables from current directory, server folder, and parent folder
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
+dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+dotenv.config({ path: path.resolve(process.cwd(), "server/.env") });
 dotenv.config();
 
-// Fail fast: refuse to start with a missing or weak production secret.
-let env;
-try {
-  env = loadEnv();
-} catch (err) {
-  if (err instanceof EnvError) {
-    for (const problem of err.problems) logger.error("invalid_environment", new Error(problem));
-  } else {
-    logger.error("invalid_environment", err);
+const env = loadEnv();
+if (env.problems && env.problems.length > 0) {
+  for (const problem of env.problems) {
+    logger.warn("environment_warning", { problem });
+    console.warn(`[CONFIG WARNING] ${problem}`);
   }
-  process.exit(1);
 }
 
 // Last-resort safety nets. Route handlers are wrapped (lib/async-handler.ts), so

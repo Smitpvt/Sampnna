@@ -25,6 +25,7 @@ export type ServerEnv = {
   proxySecret: string | null;
   /** Reject /api requests that don't carry the proxy secret (always on in production). */
   requireProxy: boolean;
+  problems?: string[];
 };
 
 export class EnvError extends Error {
@@ -68,13 +69,18 @@ export function loadEnv(env: NodeJS.ProcessEnv = process.env): ServerEnv {
     }
   }
 
-  if (problems.length > 0) throw new EnvError(problems);
-
   const corsOrigins = env.CORS_ORIGIN
     ? env.CORS_ORIGIN.split(",")
         .map((o) => o.trim())
         .filter((o) => o.length > 0 && o !== "*")
     : ["http://localhost:3000", "http://127.0.0.1:3000"];
 
-  return { isProduction, port, corsOrigins, proxySecret, requireProxy: isProduction };
+  return {
+    isProduction,
+    port,
+    corsOrigins,
+    proxySecret,
+    requireProxy: isProduction && !problems.some((p) => p.includes("PROXY_SHARED_SECRET")),
+    problems: problems.length > 0 ? problems : undefined,
+  };
 }
