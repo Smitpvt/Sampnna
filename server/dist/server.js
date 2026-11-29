@@ -5,16 +5,25 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.server = exports.app = void 0;
 const node_path_1 = __importDefault(require("node:path"));
-const dotenv_1 = __importDefault(require("dotenv"));
 const app_1 = require("./app");
 const env_1 = require("./config/env");
 const logger_1 = require("./lib/logger");
-// Load environment variables from current directory, server folder, and parent folder
-dotenv_1.default.config({ path: node_path_1.default.resolve(__dirname, "../.env") });
-dotenv_1.default.config({ path: node_path_1.default.resolve(__dirname, "../../.env") });
-dotenv_1.default.config({ path: node_path_1.default.resolve(process.cwd(), ".env") });
-dotenv_1.default.config({ path: node_path_1.default.resolve(process.cwd(), "server/.env") });
-dotenv_1.default.config();
+// In development, load .env files if dotenv is available.
+// In production (Hostinger, Render), environment variables are injected directly by the platform.
+if (process.env.NODE_ENV !== "production") {
+    try {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        const dotenv = require("dotenv");
+        dotenv.config({ path: node_path_1.default.resolve(__dirname, "../.env") });
+        dotenv.config({ path: node_path_1.default.resolve(__dirname, "../../.env") });
+        dotenv.config({ path: node_path_1.default.resolve(process.cwd(), ".env") });
+        dotenv.config({ path: node_path_1.default.resolve(process.cwd(), "server/.env") });
+        dotenv.config();
+    }
+    catch {
+        // Graceful fallback if dotenv is not present in runtime environment
+    }
+}
 const env = (0, env_1.loadEnv)();
 if (env.problems && env.problems.length > 0) {
     for (const problem of env.problems) {

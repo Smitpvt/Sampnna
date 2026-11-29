@@ -2,10 +2,18 @@
 const path = require("path");
 const fs = require("fs");
 
-// Ensure environment variables are loaded regardless of current working directory
-require("dotenv").config({ path: path.join(__dirname, ".env") });
-require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
-require("dotenv").config();
+// In development, load .env files if dotenv is available.
+// In production, Hostinger injects environment variables directly into process.env.
+if (process.env.NODE_ENV !== "production") {
+  try {
+    const dotenv = require("dotenv");
+    dotenv.config({ path: path.join(__dirname, ".env") });
+    dotenv.config({ path: path.join(__dirname, "..", ".env") });
+    dotenv.config();
+  } catch {
+    // Graceful fallback if dotenv is absent
+  }
+}
 
 const distServer = path.join(__dirname, "dist", "server.js");
 

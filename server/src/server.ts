@@ -1,15 +1,23 @@
 import path from "node:path";
-import dotenv from "dotenv";
 import { createApp } from "./app";
 import { loadEnv } from "./config/env";
 import { logger } from "./lib/logger";
 
-// Load environment variables from current directory, server folder, and parent folder
-dotenv.config({ path: path.resolve(__dirname, "../.env") });
-dotenv.config({ path: path.resolve(__dirname, "../../.env") });
-dotenv.config({ path: path.resolve(process.cwd(), ".env") });
-dotenv.config({ path: path.resolve(process.cwd(), "server/.env") });
-dotenv.config();
+// In development, load .env files if dotenv is available.
+// In production (Hostinger, Render), environment variables are injected directly by the platform.
+if (process.env.NODE_ENV !== "production") {
+  try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const dotenv = require("dotenv");
+    dotenv.config({ path: path.resolve(__dirname, "../.env") });
+    dotenv.config({ path: path.resolve(__dirname, "../../.env") });
+    dotenv.config({ path: path.resolve(process.cwd(), ".env") });
+    dotenv.config({ path: path.resolve(process.cwd(), "server/.env") });
+    dotenv.config();
+  } catch {
+    // Graceful fallback if dotenv is not present in runtime environment
+  }
+}
 
 const env = loadEnv();
 if (env.problems && env.problems.length > 0) {
