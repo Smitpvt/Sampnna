@@ -6,7 +6,7 @@
 export const site = {
   name: "Sampann",
   legalName: "Sampann Resort & Restaurant",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sampannalibaug.com",
   locality: "Chaul, Alibag",
   region: "Maharashtra",
   country: "IN",

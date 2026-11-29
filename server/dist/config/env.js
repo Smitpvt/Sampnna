@@ -47,7 +47,8 @@ function loadEnv(env = process.env) {
     if (proxySecret && (proxySecret.length < exports.MIN_PROXY_SECRET_LENGTH || KNOWN_WEAK_SECRETS.has(proxySecret.toLowerCase()))) {
         problems.push(`PROXY_SHARED_SECRET must be a random secret of at least ${exports.MIN_PROXY_SECRET_LENGTH} characters.`);
     }
-    let port = 5000;
+    // Default to 3000 in production (standard for Hostinger/Cloud reverse proxies), 5000 in dev
+    let port = isProduction ? 3000 : 5000;
     if (env.PORT) {
         const num = Number(env.PORT);
         if (Number.isInteger(num) && num >= 1 && num <= 65535) {
@@ -65,7 +66,12 @@ function loadEnv(env = process.env) {
         ? env.CORS_ORIGIN.split(",")
             .map((o) => o.trim())
             .filter((o) => o.length > 0 && o !== "*")
-        : ["http://localhost:3000", "http://127.0.0.1:3000"];
+        : [
+            "https://sampannalibaug.com",
+            "https://www.sampannalibaug.com",
+            "http://localhost:3000",
+            "http://127.0.0.1:3000",
+        ];
     return {
         isProduction,
         port,

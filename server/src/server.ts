@@ -28,10 +28,16 @@ process.on("unhandledRejection", (reason) => {
 const app = createApp(env);
 const PORT = env.port;
 
-const server = app.listen(PORT, () => {
-  logger.info("server_started", { port: PORT, env: process.env.NODE_ENV || "development" });
-  console.log(`> Sampanna API server listening on ${typeof PORT === "number" ? `http://localhost:${PORT}` : PORT}`);
-});
+const server =
+  typeof PORT === "number"
+    ? app.listen(PORT, "0.0.0.0", () => {
+        logger.info("server_started", { port: PORT, host: "0.0.0.0", env: process.env.NODE_ENV || "development" });
+        console.log(`> Sampanna API server listening on http://0.0.0.0:${PORT}`);
+      })
+    : app.listen(PORT, () => {
+        logger.info("server_started", { socket: PORT, env: process.env.NODE_ENV || "development" });
+        console.log(`> Sampanna API server listening on socket: ${PORT}`);
+      });
 
 export { app, server };
 export default app;

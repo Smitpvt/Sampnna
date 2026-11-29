@@ -3,7 +3,7 @@ import "server-only";
 export const API_BASE_URL =
   process.env.INTERNAL_API_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
-  "http://localhost:5000";
+  (process.env.NODE_ENV === "production" ? "https://support.sampannalibaug.com" : "http://localhost:5000");
 
 type ApiResponse<T> = { ok: true; data: T } | { ok: false; error: { code: string; message: string } };
 
