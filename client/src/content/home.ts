@@ -27,7 +27,7 @@ export const HOME_MEDIA = {
   /** Hero crossfade, in order. The first is the LCP image and shows alone when motion is reduced. */
   heroBackdrops: ["dining-room-arches", "dining-room-windows", "table-setting-row", "dining-room-evening"],
   /** The meaning section: large landscape interior, then the small ones at its top-left and bottom-right corners. */
-  storyImages: ["dining-room-long-view", "lantern-brick-arch", "table-setting-overhead"],
+  storyImages: ["dining-room-long-view", "dining-room-windows", "table-setting-overhead"],
   /** Gallery bento, in tile order (see GalleryPreview): dining room, skewer, table, mojito, thali, flame, modak, brownie. */
   gallery: [
     "dining-room-arches",

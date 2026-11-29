@@ -14,7 +14,7 @@ const heading = "eyebrow text-[0.66rem] text-ivory/55";
  * copyright strip share it, so they start and end on the same vertical lines
  * inside the arch. Its side padding follows the arch's inset (--inset).
  */
-const inner = "mx-auto w-full px-8 sm:px-14 md:px-[calc(var(--inset)+2.5rem)] lg:px-[calc(var(--inset)+3.5rem)] xl:px-[calc(var(--inset)+5rem)]";
+const inner = "mx-auto w-full px-5 xs:px-7 sm:px-14 md:px-[calc(var(--inset)+2.5rem)] lg:px-[calc(var(--inset)+3.5rem)] xl:px-[calc(var(--inset)+5rem)]";
 
 /** Google Maps embed for Sampann' Resort & Restaurant, exactly as supplied by the restaurant. */
 const MAP_EMBED_URL =
@@ -43,7 +43,7 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden bg-charcoal text-ivory [--inset:clamp(0.75rem,4.5vw,4rem)] [--ry:3rem] [--top:1.5rem] sm:[--ry:5.5rem] sm:[--top:3.5rem] md:[--ry:9rem] md:[--top:3.75rem] lg:[--ry:11.5rem]">
+    <footer className="relative overflow-hidden bg-charcoal text-ivory [--inset:clamp(0.85rem,4.5vw,4rem)] [--ry:3rem] [--top:1.5rem] sm:[--ry:5.5rem] sm:[--top:3.5rem] md:[--ry:9rem] md:[--top:3.75rem] lg:[--ry:11.5rem]">
       <div className="relative">
         {/* The doorway: two concentric arches, then the diamonds at the springing points. */}
         <span
@@ -52,7 +52,7 @@ export function Footer() {
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-[calc(var(--inset)+0.5rem)] right-[calc(var(--inset)+0.5rem)] top-[calc(var(--top)+0.5rem)] border-x border-t border-ivory/10 [border-top-left-radius:50%_calc(var(--ry)-0.5rem)] [border-top-right-radius:50%_calc(var(--ry)-0.5rem)] sm:left-[calc(var(--inset)+1rem)] sm:right-[calc(var(--inset)+1rem)] sm:top-[calc(var(--top)+1rem)] sm:[border-top-left-radius:50%_calc(var(--ry)-1rem)] sm:[border-top-right-radius:50%_calc(var(--ry)-1rem)]"
+          className="pointer-events-none absolute bottom-0 left-[calc(var(--inset)+0.5rem)] right-[calc(var(--inset)+0.5rem)] top-[calc(var(--top)+0.5rem)] hidden border-x border-t border-ivory/10 [border-top-left-radius:50%_calc(var(--ry)-0.5rem)] [border-top-right-radius:50%_calc(var(--ry)-0.5rem)] sm:block sm:left-[calc(var(--inset)+1rem)] sm:right-[calc(var(--inset)+1rem)] sm:top-[calc(var(--top)+1rem)] sm:[border-top-left-radius:50%_calc(var(--ry)-1rem)] sm:[border-top-right-radius:50%_calc(var(--ry)-1rem)]"
         />
         <span aria-hidden className="absolute left-[var(--inset)] top-[calc(var(--top)+var(--ry))] size-2 sm:size-2.5 -translate-x-1/2 rotate-45 bg-turquoise" />
         <span aria-hidden className="absolute right-[var(--inset)] top-[calc(var(--top)+var(--ry))] size-2 sm:size-2.5 translate-x-1/2 rotate-45 bg-turquoise" />
@@ -70,7 +70,7 @@ export function Footer() {
         <div
           className={clsx(
             inner,
-            "relative z-10 grid gap-x-10 gap-y-5 sm:gap-y-14 pb-5 sm:pb-14 pt-2.5 sm:pt-8 text-center md:pb-16 md:pt-6 md:text-left",
+            "relative z-10 grid gap-x-10 gap-y-8 sm:gap-y-14 pb-8 sm:pb-14 pt-3.5 sm:pt-8 text-center md:pb-16 md:pt-6 md:text-left",
             // Tablet: Follow | Explore, Visit across the full width below.
             "md:grid-cols-2",
             // Laptop and up: Follow 30% · Explore 22% · Visit 48%.
@@ -81,11 +81,11 @@ export function Footer() {
           <div className="flex flex-col items-center md:items-start">
             <p className={heading}>Follow Sampann</p>
             {/* Mobile: compact side-by-side row; Tablet/Desktop: stacked column */}
-            <div className="mt-2.5 sm:mt-5 flex w-full max-w-sm flex-row items-center justify-center gap-4 sm:w-max sm:flex-col sm:items-start sm:gap-0">
-              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-x-2 sm:grid sm:grid-cols-[1.1rem_auto] sm:gap-x-4 text-left">
-                <InstagramIcon className="size-3.5 sm:size-[1.1rem] text-turquoise shrink-0" />
+            <div className="mt-3 sm:mt-5 flex w-full max-w-sm flex-row items-center justify-center gap-3 xs:gap-4 sm:w-max sm:flex-col sm:items-start sm:gap-0">
+              <a href={site.instagram.url} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-x-2 py-1 sm:grid sm:grid-cols-[1.1rem_auto] sm:gap-x-4 text-left">
+                <InstagramIcon className="size-4 sm:size-[1.1rem] text-turquoise shrink-0" />
                 <div className="flex flex-col">
-                  <span className={clsx(serif, "text-[1.1rem] sm:text-[1.45rem] leading-tight transition-colors group-hover:text-sand lg:text-[1.6rem]")}>
+                  <span className={clsx(serif, "text-[0.98rem] xs:text-[1.05rem] sm:text-[1.45rem] leading-tight transition-colors group-hover:text-sand lg:text-[1.6rem]")}>
                     {site.instagram.handle}
                   </span>
                   <span className="eyebrow text-[0.52rem] sm:text-[0.6rem] text-ivory/45">Instagram</span>
@@ -93,12 +93,12 @@ export function Footer() {
               </a>
 
               <span aria-hidden className="hidden sm:my-5 sm:block sm:h-px sm:w-full sm:bg-ivory/15" />
-              <span aria-hidden className="h-6 w-px bg-ivory/15 sm:hidden" />
+              <span aria-hidden className="h-7 w-px bg-ivory/20 sm:hidden mx-0.5" />
 
-              <a href={`tel:${site.phone.tel}`} className="group flex items-center gap-x-2 sm:grid sm:grid-cols-[1.1rem_auto] sm:gap-x-4 text-left">
-                <PhoneIcon className="size-3.5 sm:size-[1.1rem] text-turquoise shrink-0" />
+              <a href={`tel:${site.phone.tel}`} className="group flex items-center gap-x-2 py-1 sm:grid sm:grid-cols-[1.1rem_auto] sm:gap-x-4 text-left">
+                <PhoneIcon className="size-4 sm:size-[1.1rem] text-turquoise shrink-0" />
                 <div className="flex flex-col">
-                  <span className={clsx(serif, "whitespace-nowrap text-[1.1rem] sm:text-[1.45rem] leading-tight transition-colors group-hover:text-sand lg:text-[1.6rem]")}>
+                  <span className={clsx(serif, "whitespace-nowrap text-[0.98rem] xs:text-[1.05rem] sm:text-[1.45rem] leading-tight transition-colors group-hover:text-sand lg:text-[1.6rem]")}>
                     {site.phone.display}
                   </span>
                   <span className="eyebrow text-[0.52rem] sm:text-[0.6rem] text-ivory/45">Call</span>
@@ -110,14 +110,14 @@ export function Footer() {
           {/* 2 — Explore, centred in its column */}
           <nav aria-label="Footer" className="flex flex-col items-center lg:-translate-x-[clamp(2.5rem,3.5vw,3.75rem)]">
             <h2 className={heading}>Explore</h2>
-            {/* Two links either side, the current page at the bottom centre. */}
+            {/* Navigation links */}
             <FooterNav />
           </nav>
 
           {/* 3 — Visit Sampann: details and map as one group, side by side from tablet up */}
           <div className="flex flex-col items-center md:col-span-2 md:items-start lg:col-span-1">
             <p className={heading}>Visit Sampann</p>
-            <div className="mt-2.5 sm:mt-5 grid w-full justify-items-center gap-3 sm:gap-6 sm:grid-cols-[auto_minmax(9rem,17rem)] sm:items-stretch sm:justify-items-start sm:gap-x-7">
+            <div className="mt-3 sm:mt-5 grid w-full justify-items-center gap-3.5 sm:gap-6 sm:grid-cols-[auto_minmax(9rem,17rem)] sm:items-stretch sm:justify-items-start sm:gap-x-7">
               <address className="flex flex-col items-center not-italic sm:items-start sm:text-left">
                 <p className={clsx(serif, "text-[1.15rem] sm:text-[1.4rem] leading-[1.15] lg:text-[1.5rem]")}>
                   Sampann Resort &amp; Restaurant
@@ -134,11 +134,11 @@ export function Footer() {
                   Get directions <span aria-hidden>↗</span>
                 </a>
               </address>
-              <div className="w-full max-w-[15rem] overflow-hidden rounded-[5px] sm:rounded-[8px] border border-ivory/20 bg-[#2f2e2a] sm:max-w-none">
+              <div className="w-full max-w-[20rem] xs:max-w-[22rem] overflow-hidden rounded-[8px] border border-ivory/20 bg-[#2f2e2a] sm:max-w-none">
                 <iframe
                   src={MAP_EMBED_URL}
                   title="Map showing Sampann Resort & Restaurant, Chaul, Alibag"
-                  className="block h-20 sm:h-40 w-full border-0 sm:min-h-[9rem]"
+                  className="block h-32 xs:h-36 sm:h-40 w-full border-0 sm:min-h-[9rem]"
                   allowFullScreen
                   loading="lazy"
                   referrerPolicy="strict-origin-when-cross-origin"
@@ -151,7 +151,12 @@ export function Footer() {
 
       {/* Copyright strip — the same inner container, three cells on one centre line. */}
       <div className="relative border-t border-ivory/15">
-        <div className={clsx(inner, "grid items-center gap-1 sm:gap-3 py-2.5 sm:py-6 text-center text-[0.65rem] sm:text-xs text-ivory/55 md:grid-cols-3")}>
+        <div
+          className={clsx(
+            inner,
+            "grid items-center gap-1.5 sm:gap-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-6 text-center text-[0.68rem] sm:text-xs text-ivory/55 md:grid-cols-3",
+          )}
+        >
           <p className="md:text-left">
             © {year} {site.legalName}. All rights reserved.
           </p>
