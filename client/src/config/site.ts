@@ -16,8 +16,8 @@ export const site = {
   /** No public email address supplied yet. */
   email: null as string | null,
   instagram: { handle: "@sampann.alibag", url: "https://www.instagram.com/sampann.alibag/" },
-  /** Not supplied yet — the footer and contact page say "call to confirm". */
-  openingHours: null as { days: string; hours: string }[] | null,
+  /** Operational timings: 9:00 am to 11:00 pm (23:00) daily. */
+  openingHours: [{ days: "Monday – Sunday", hours: "9:00 am – 11:00 pm" }],
   /** Map search for the business name and locality (not a hand-placed pin). */
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=Sampann+Resort+%26+Restaurant+Chaul+Alibag",
   mapsEmbedUrl: "https://www.google.com/maps?q=Sampann+Resort+%26+Restaurant,+Chaul,+Alibag&output=embed",
@@ -35,7 +35,7 @@ export const site = {
 export const reservationRules = {
   timeZone: "Asia/Kolkata",
   utcOffsetMinutes: 330,
-  firstSlot: "07:00",
+  firstSlot: "09:00",
   lastSlot: "22:30",
   slotMinutes: 30,
   minLeadMinutes: 60,

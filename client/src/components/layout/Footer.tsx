@@ -125,6 +125,9 @@ export function Footer() {
                 <p className="mt-1 text-[0.78rem] sm:text-sm leading-snug sm:leading-relaxed text-ivory/70">
                   {site.locality}, {site.region}
                 </p>
+                <p className="mt-0.5 text-[0.72rem] sm:text-xs text-ivory/50">
+                  Daily: 9:00 am – 11:00 pm
+                </p>
                 <a
                   href={DIRECTIONS_URL}
                   target="_blank"
