@@ -1,13 +1,15 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
 
 /**
  * Optional remote image host (e.g. a Supabase Storage project) so admin-uploaded
  * images can be served through next/image. Set NEXT_PUBLIC_SUPABASE_URL to enable.
  */
-const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [];
+const remotePatterns = [];
 if (process.env.NEXT_PUBLIC_SUPABASE_URL) {
-  const { hostname } = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
-  remotePatterns.push({ protocol: "https", hostname, pathname: "/storage/v1/object/public/**" });
+  try {
+    const { hostname } = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL);
+    remotePatterns.push({ protocol: "https", hostname, pathname: "/storage/v1/object/public/**" });
+  } catch {}
 }
 
 // The API (Render) rejects /api requests without this secret in production, so a
@@ -52,10 +54,10 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
 ];
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   experimental: {
     agentUpgrade: "security",
-  } as NextConfig["experimental"] & { agentUpgrade?: string },
+  },
   devIndicators: false,
   poweredByHeader: false,
   // The homepage lists public/images/featured_dishes at render time (ISR), so ship the folder with it.
@@ -84,4 +86,3 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
-
