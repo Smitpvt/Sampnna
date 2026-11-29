@@ -1,14 +1,14 @@
 "use client";
 
 import clsx from "clsx";
-import { AnimatePresence, motion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight } from "@/components/ui/Icons";
 import { useEffect, useRef, useState } from "react";
 import { Field, Honeypot } from "@/components/forms/Field";
 import { reservationRules as rules, site } from "@/config/site";
-import { postJson } from "@/lib/submit";
 import { addDays, formatSlot, reservationSlots, restaurantNow } from "@/lib/time";
 import { fieldErrors, reservationSchema, type FieldErrors } from "@/lib/validation";
+import { tableEnquiryMessage, whatsappUrl } from "@/lib/whatsapp";
 
 const SLOTS = reservationSlots();
 const GUESTS = Array.from({ length: rules.maxGuests }, (_, i) => i + 1);
@@ -16,11 +16,12 @@ const GUESTS = Array.from({ length: rules.maxGuests }, (_, i) => i + 1);
 const empty = { guestName: "", email: "", phone: "", date: "", time: "", guestCount: "2", specialRequests: "" };
 type Values = typeof empty;
 
-type Status = { kind: "idle" } | { kind: "submitting" } | { kind: "error"; message: string } | { kind: "success"; ref: string; duplicate: boolean };
+type Status = { kind: "idle" } | { kind: "success"; url: string };
 
 /**
- * Reservation REQUEST form. Validates on the client with the same schema the
- * server uses, then the server re-validates and stores it as PENDING.
+ * Reservation REQUEST form. Table enquiries go to the restaurant's WhatsApp:
+ * once the details pass validation, WhatsApp opens with a message listing
+ * them, ready for the guest to send.
  */
 export function ReservationForm() {
   const [values, setValues] = useState<Values>(empty);
@@ -50,9 +51,8 @@ export function ReservationForm() {
     return h * 60 + m < bounds.nowMinutes + rules.minLeadMinutes;
   };
 
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status.kind === "submitting") return;
     const payload = { ...values, website: honeypot, startedAt: startedAt.current };
 
     const parsed = reservationSchema.safeParse(payload);
@@ -63,17 +63,15 @@ export function ReservationForm() {
       document.getElementById(`res-${first}`)?.focus();
       return;
     }
+    // Filled only by bots (the field is hidden from people): don't open anything.
+    if (honeypot) return;
 
-    setStatus({ kind: "submitting" });
-    const res = await postJson<{ id: string; status: string; duplicate?: boolean }>("/api/reservations", payload);
-    if (res.ok) {
-      setStatus({ kind: "success", ref: res.data.id.slice(-6).toUpperCase(), duplicate: Boolean(res.data.duplicate) });
-      setValues(empty);
-      setErrors({});
-    } else {
-      setErrors(res.fields ?? {});
-      setStatus({ kind: "error", message: res.message });
-    }
+    // Opened in the click itself, so pop-up blockers allow it; phones hand it to the WhatsApp app.
+    const url = whatsappUrl(tableEnquiryMessage(values));
+    window.open(url, "_blank", "noopener");
+    setStatus({ kind: "success", url });
+    setValues(empty);
+    setErrors({});
     requestAnimationFrame(() => statusRef.current?.focus());
   }
 
@@ -87,26 +85,27 @@ export function ReservationForm() {
         animate={{ opacity: 1, y: 0 }}
         className="flex min-h-[300px] flex-col justify-center outline-none"
       >
-        <p className="eyebrow text-turquoise-deep">Request received · Ref {status.ref}</p>
-        <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-[2.2rem] leading-tight">Thank you — your request is with us.</h3>
+        <p className="eyebrow text-turquoise-deep">Almost done · Send it on WhatsApp</p>
+        <h3 className="mt-4 font-[family-name:var(--font-cormorant)] text-[2.2rem] leading-tight">Your message is ready.</h3>
         <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
-          {status.duplicate
-            ? "We already have a request from you for this date and time, so we haven't created another."
-            : "This is a request, not yet a confirmation."}{" "}
-          Our team will call or email you to confirm your table. If your plans are urgent, call us on{" "}
+          WhatsApp has opened with your table details filled in. Just tap <strong className="font-semibold text-charcoal">Send</strong>, and
+          we&apos;ll reply there to confirm your table. If WhatsApp didn&apos;t open, use the button below, or call us on{" "}
           <a href={`tel:${site.phone.tel}`} className="link-line whitespace-nowrap">
             {site.phone.display}
           </a>
           .
         </p>
-        <button type="button" onClick={() => setStatus({ kind: "idle" })} className="btn btn-dark mt-8 self-start">
-          Make another request
-        </button>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <a href={status.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+            Open WhatsApp <ArrowRight />
+          </a>
+          <button type="button" onClick={() => setStatus({ kind: "idle" })} className="btn btn-dark">
+            Make another request
+          </button>
+        </div>
       </motion.div>
     );
   }
-
-  const submitting = status.kind === "submitting";
 
   return (
     // On mobile (< sm), render the exact 3-section layout from the reference mockup.
@@ -266,24 +265,13 @@ export function ReservationForm() {
         <div className="mt-1 flex flex-col gap-3">
           <button
             type="submit"
-            disabled={submitting}
-            aria-busy={submitting}
-            className="btn w-full rounded-[3px] bg-terracotta h-[44px] text-[0.8rem] font-medium tracking-wider text-ivory hover:bg-terracotta-deep disabled:opacity-70 flex items-center justify-center gap-2 shadow-sm"
+            className="btn w-full rounded-[3px] bg-terracotta h-[44px] text-[0.8rem] font-medium tracking-wider text-ivory hover:bg-terracotta-deep flex items-center justify-center gap-2 shadow-sm"
           >
-            {submitting ? (
-              <>
-                <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-ivory/40 border-t-ivory" />
-                Sending…
-              </>
-            ) : (
-              <>
-                RESERVE YOUR TABLE <ArrowRight />
-              </>
-            )}
+            RESERVE YOUR TABLE <ArrowRight />
           </button>
 
           <div className="flex items-center justify-between text-[0.68rem] leading-tight text-ink-soft pt-0.5">
-            <span>A request — we&apos;ll call to confirm.</span>
+            <span>Sent on WhatsApp — we&apos;ll reply to confirm.</span>
             <div className="text-right">
               <span>Larger group? </span>
               <a href={`tel:${site.phone.tel}`} className="link-line font-medium text-turquoise-deep whitespace-nowrap">
@@ -386,40 +374,10 @@ export function ReservationForm() {
               {site.phone.display}
             </a>
           </p>
-          <button
-            type="submit"
-            disabled={submitting}
-            aria-busy={submitting}
-            className="btn shrink-0 rounded-[3px] bg-terracotta px-8 text-ivory hover:bg-terracotta-deep disabled:opacity-70"
-          >
-            {submitting ? (
-              <>
-                <span aria-hidden className="size-4 animate-spin rounded-full border-2 border-ivory/40 border-t-ivory" />
-                Sending…
-              </>
-            ) : (
-              <>
-                Reserve your table <ArrowRight />
-              </>
-            )}
+          <button type="submit" className="btn shrink-0 rounded-[3px] bg-terracotta px-8 text-ivory hover:bg-terracotta-deep">
+            Reserve your table <ArrowRight />
           </button>
         </div>
-      </div>
-
-      <div ref={statusRef} tabIndex={-1} aria-live="assertive" className="outline-none sm:col-span-2 mt-2">
-        <AnimatePresence>
-          {status.kind === "error" && (
-            <motion.p
-              role="alert"
-              initial={{ opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="border-l-2 border-[#b3311d] pl-4 text-sm text-[#b3311d]"
-            >
-              {status.message}
-            </motion.p>
-          )}
-        </AnimatePresence>
       </div>
     </form>
   );

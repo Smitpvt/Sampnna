@@ -11,6 +11,8 @@ export const site = {
   region: "Maharashtra",
   country: "IN",
   phone: { display: "+91 99605 90302", tel: "+919960590302" },
+  /** Table enquiries go to this WhatsApp number (country code, no "+"), the same as the phone. */
+  whatsapp: "919960590302",
   /** No public email address supplied yet. */
   email: null as string | null,
   instagram: { handle: "@sampann.alibag", url: "https://www.instagram.com/sampann.alibag/" },
