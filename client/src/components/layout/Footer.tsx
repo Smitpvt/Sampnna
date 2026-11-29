@@ -149,15 +149,15 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Copyright strip — the same inner container, three cells on one centre line. */}
+      {/* Copyright strip — the same inner container, balanced across both sides. */}
       <div className="relative border-t border-ivory/15">
         <div
           className={clsx(
             inner,
-            "grid items-center gap-1.5 sm:gap-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-6 text-center text-[0.68rem] sm:text-xs text-ivory/55 md:grid-cols-3",
+            "flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 py-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:py-6 text-center text-[0.68rem] sm:text-xs text-ivory/55",
           )}
         >
-          <p className="md:text-left">
+          <p>
             © {year} {site.legalName}. All rights reserved.
           </p>
           <p className="flex items-center justify-center gap-2 sm:gap-3">
@@ -165,7 +165,6 @@ export function Footer() {
             <span className={clsx(serif, "text-[0.82rem] sm:text-[0.95rem] italic leading-none text-ivory/70")}>Chaul · Alibaug</span>
             <span aria-hidden className="size-1 rotate-45 bg-turquoise" />
           </p>
-          <p className="md:text-right">{site.gstNote}</p>
         </div>
       </div>
     </footer>
