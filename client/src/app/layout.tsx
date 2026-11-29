@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { RestaurantJsonLd } from "@/components/seo/RestaurantJsonLd";
+import { GlobalJsonLd } from "@/components/seo/JsonLd";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -18,23 +18,75 @@ const fraunces = Fraunces({
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 const description =
-  "Sampann Resort & Restaurant in Chaul, Alibag — Indian, Tandoor, Oriental, Continental and Konkan cooking in a warm, brick-arched dining room. View the menu and request a table.";
+  "Sampann Resort & Restaurant in Chaul, Alibaug — Experience authentic Konkani seafood, Indian, Tandoor, and Continental dining in a serene brick-arched ambience. Ideal for weekend getaways, family dining, and banquet celebrations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: "Sampann — Resort & Restaurant, Chaul · Alibag", template: "%s · Sampann, Alibag" },
+  title: {
+    default: "Sampann — Resort & Restaurant in Chaul, Alibaug | Dining & Weekend Getaway",
+    template: "%s · Sampann Resort & Restaurant, Alibaug",
+  },
   description,
   applicationName: site.legalName,
+  keywords: [
+    "Resort in Alibaug",
+    "Restaurant in Alibaug",
+    "Best resort in Alibaug",
+    "Places to stay in Alibaug",
+    "Weekend getaway in Alibaug",
+    "Family resort in Alibaug",
+    "Restaurant near Mandwa Jetty",
+    "Konkan seafood Alibaug",
+    "Dining in Alibaug",
+    "Chaul Alibag restaurants",
+  ],
+  authors: [{ name: site.legalName, url: site.url }],
+  creator: site.legalName,
+  publisher: site.legalName,
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: true,
+  },
   openGraph: {
     type: "website",
     siteName: site.legalName,
     locale: "en_IN",
-    title: "Sampann — Resort & Restaurant, Chaul · Alibag",
+    title: "Sampann — Resort & Restaurant in Chaul, Alibaug | Dining & Weekend Getaway",
     description,
-    images: [{ url: "/images/og/dining-room-arches.jpg", width: 1200, height: 630, alt: "The Sampann dining room" }],
+    url: site.url,
+    images: [
+      {
+        url: "/images/og/dining-room-arches.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sampann Resort & Restaurant dining room with brick arches in Chaul, Alibaug",
+      },
+    ],
   },
-  twitter: { card: "summary_large_image" },
-  alternates: { canonical: "/" },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sampann — Resort & Restaurant in Chaul, Alibaug",
+    description,
+    images: ["/images/og/dining-room-arches.jpg"],
+  },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-IN": "/",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
@@ -53,7 +105,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           Skip to content
         </a>
-        <RestaurantJsonLd />
+        <GlobalJsonLd />
         <MotionProvider>
           <Header />
           <main id="main">{children}</main>

@@ -2,15 +2,36 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ReservationSection } from "@/components/reservations/ReservationSection";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
 import { media } from "@/lib/media";
 
 export const metadata: Metadata = {
-  title: "Contact & Reservations",
-  description: `Request a table at Sampann Resort & Restaurant, ${site.locality}. Call ${site.phone.display}, get directions, or send us a message about events and banquets.`,
+  title: "Contact & Table Reservations · Chaul, Alibaug",
+  description: `Request a table or contact Sampann Resort & Restaurant in Chaul, Alibaug. Call ${site.phone.display}, find driving directions from Mandwa Jetty and Alibaug town, or send an enquiry for banquet hall celebrations.`,
   alternates: { canonical: "/contact" },
-  openGraph: { title: "Contact & Reservations · Sampann, Alibag", images: [{ url: "/images/og/exterior-sign-dusk.jpg", alt: "Sampann sign at dusk" }] },
+  keywords: [
+    "Contact Sampann Alibaug",
+    "Table reservations Alibaug",
+    "Sampann phone number",
+    "Directions to Sampann Chaul",
+    "Banquet hall booking Alibag",
+    "Party order Alibaug restaurant",
+    "Chaul Alibag contact",
+  ],
+  openGraph: {
+    title: "Contact & Table Reservations · Chaul, Alibaug | Sampann",
+    description: `Request a table or contact Sampann Resort & Restaurant in Chaul, Alibaug. Call ${site.phone.display} or send an enquiry for private events.`,
+    url: "/contact",
+    images: [{ url: "/images/og/exterior-sign-dusk.jpg", width: 1200, height: 630, alt: "Sampann Resort & Restaurant sign at dusk in Alibaug" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact & Table Reservations · Sampann Resort & Restaurant, Alibaug",
+    description: `Call ${site.phone.display} or request your table online in Chaul, Alibaug.`,
+    images: ["/images/og/exterior-sign-dusk.jpg"],
+  },
 };
 
 export default function ContactPage() {
@@ -18,6 +39,12 @@ export default function ContactPage() {
 
   return (
     <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", item: "/" },
+          { name: "Contact & Reservations", item: "/contact" },
+        ]}
+      />
       {/* Spacious Premium Editorial Hero Section */}
       <div className="relative bg-turquoise-deep">
         <section

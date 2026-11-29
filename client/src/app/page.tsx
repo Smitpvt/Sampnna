@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CategoryShowcase, type CourseCard } from "@/components/home/CategoryShowcase";
 import { FeaturedDishes } from "@/components/home/FeaturedDishes";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
@@ -16,6 +17,20 @@ import { getMenu } from "@/services/menu";
 import type { CategoryDTO } from "@/types/content";
 
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  title: "Sampann Resort & Restaurant · Best Dining & Weekend Getaway in Chaul, Alibaug",
+  description:
+    "Experience Sampann Resort & Restaurant in Chaul, Alibaug. Indulge in authentic Konkani seafood, Indian, Tandoor, and Continental delicacies in a warm, brick-arched setting. Book tables & weekend stays.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Sampann Resort & Restaurant · Best Dining & Weekend Getaway in Chaul, Alibaug",
+    description:
+      "Experience Sampann Resort & Restaurant in Chaul, Alibaug. Indulge in authentic Konkani seafood, Indian, Tandoor, and Continental delicacies in a warm, brick-arched setting.",
+    url: "/",
+    images: [{ url: "/images/og/dining-room-arches.jpg", width: 1200, height: 630, alt: "Sampann Resort & Restaurant in Chaul, Alibaug" }],
+  },
+};
 
 const imageRef = (slug: string) => {
   const img = media(slug);

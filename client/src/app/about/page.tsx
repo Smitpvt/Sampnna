@@ -4,6 +4,7 @@ import { Tiro_Devanagari_Marathi } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/layout/Logo";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/config/site";
@@ -19,10 +20,33 @@ const devanagari = Tiro_Devanagari_Marathi({ subsets: ["devanagari"], weight: "4
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Sampann Resort & Restaurant in Chaul, Alibag: good food from Indian, Konkani, Maharashtrian and Continental kitchens, and a warm place for family and friends.",
+  title: "About Our Story & Hospitality in Chaul, Alibaug",
+  description:
+    "Discover the story of Sampann Resort & Restaurant in Chaul, Alibaug. Inspired by the Marathi spirit of संपन्न (richness of life and generous hospitality), bringing families together over authentic Konkani seafood, tandoor and multi-cuisine feasts.",
   alternates: { canonical: "/about" },
-  openGraph: { title: "About · Sampann, Alibag", images: [{ url: "/images/og/lantern-brick-arch.jpg", alt: "Lantern on a brick arch at Sampann" }] },
+  keywords: [
+    "About Sampann Alibaug",
+    "Sampann Resort & Restaurant",
+    "Chaul Alibaug history",
+    "Konkani hospitality",
+    "Best resort in Alibaug",
+    "Family dining Alibaug",
+    "Alibaug weekend staycation",
+    "Dining in Chaul",
+  ],
+  openGraph: {
+    title: "About Our Story & Hospitality in Chaul, Alibaug | Sampann",
+    description:
+      "Discover the story of Sampann Resort & Restaurant in Chaul, Alibaug. Inspired by the Marathi spirit of संपन्न (richness of life and generous hospitality).",
+    url: "/about",
+    images: [{ url: "/images/og/lantern-brick-arch.jpg", width: 1200, height: 630, alt: "Lantern on brick arch at Sampann Resort & Restaurant in Alibaug" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Our Story · Sampann Resort & Restaurant, Alibaug",
+    description: "Discover the heritage, cuisine, and heartfelt hospitality behind Sampann in Chaul, Alibaug.",
+    images: ["/images/og/lantern-brick-arch.jpg"],
+  },
 };
 
 /** A photo that fills its positioned parent. */
@@ -69,7 +93,14 @@ export default async function AboutPage() {
   const finishing = media("kitchen-finishing");
 
   return (
-    <div className={styles.page}>
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", item: "/" },
+          { name: "About", item: "/about" },
+        ]}
+      />
+      <div className={styles.page}>
       {/* Opening: the word and what it means, filling one screen on laptops; the dining room follows below */}
       <header className={styles.hero}>
         <div className={styles.top}>
@@ -364,5 +395,6 @@ export default async function AboutPage() {
       </section>
       <div className={styles.endRule} />
     </div>
+    </>
   );
 }

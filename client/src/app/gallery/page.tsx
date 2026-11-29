@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GalleryGrid } from "@/components/gallery/GalleryGrid";
+import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 import { ArrowRight } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 import { cormorant } from "@/lib/fonts";
@@ -10,10 +11,32 @@ import { getGalleryImages } from "@/services/gallery";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Gallery",
-  description: "Photographs of Sampann's dining room, kitchen, drinks and dishes — brick arches, stained glass, turquoise banquettes and food from the menu.",
+  title: "Photo Gallery · Dining Hall, Brick Arches & Coastal Dishes",
+  description:
+    "View photographs of Sampann Resort & Restaurant in Chaul, Alibaug. Explore our architectural brick arches, warm lantern ambience, artisanal kitchen, fresh Konkani seafood thalis, and banquet spaces.",
   alternates: { canonical: "/gallery" },
-  openGraph: { title: "Gallery · Sampann, Alibag", images: [{ url: "/images/og/dining-room-long-view.jpg", alt: "The Sampann dining room" }] },
+  keywords: [
+    "Sampann Alibaug photos",
+    "Resort in Alibaug gallery",
+    "Restaurant photos Alibaug",
+    "Brick arch dining room Alibag",
+    "Chaul resort photography",
+    "Konkani seafood images",
+    "Alibaug banquet hall photos",
+  ],
+  openGraph: {
+    title: "Photo Gallery · Dining Hall, Brick Arches & Coastal Dishes | Sampann Alibaug",
+    description:
+      "View photographs of Sampann Resort & Restaurant in Chaul, Alibaug. Explore our architectural brick arches, warm lantern ambience, and fresh seafood thalis.",
+    url: "/gallery",
+    images: [{ url: "/images/og/dining-room-long-view.jpg", width: 1200, height: 630, alt: "The Sampann dining room with brick arches in Alibaug" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Photo Gallery · Sampann Resort & Restaurant, Alibaug",
+    description: "Photographs of our brick arches, dining halls, and coastal dishes in Chaul, Alibaug.",
+    images: ["/images/og/dining-room-long-view.jpg"],
+  },
 };
 
 export default async function GalleryPage() {
@@ -21,6 +44,12 @@ export default async function GalleryPage() {
 
   return (
     <div className={clsx("min-h-screen bg-charcoal text-ivory", cormorant.variable)}>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", item: "/" },
+          { name: "Gallery", item: "/gallery" },
+        ]}
+      />
       {/* Editorial Page Header matching GalleryPreview aesthetic */}
       <header className="shell pb-10 pt-32 md:pb-14 md:pt-40 lg:pt-44">
         <Reveal>
