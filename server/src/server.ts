@@ -29,8 +29,11 @@ const PORT = env.port;
 
 const server = app.listen(PORT, () => {
   logger.info("server_started", { port: PORT, env: process.env.NODE_ENV || "development" });
-  console.log(`> Sampanna API server listening on http://localhost:${PORT}`);
+  console.log(`> Sampanna API server listening on ${typeof PORT === "number" ? `http://localhost:${PORT}` : PORT}`);
 });
+
+export { app, server };
+export default app;
 
 process.on("uncaughtException", (err) => {
   // Process state is unknown after a synchronous crash: stop accepting traffic and exit

@@ -19,7 +19,7 @@ export const MIN_PROXY_SECRET_LENGTH = 32;
 
 export type ServerEnv = {
   isProduction: boolean;
-  port: number;
+  port: number | string;
   corsOrigins: string[];
   /** Shared secret the Next.js proxy (Vercel) sends with every API request. */
   proxySecret: string | null;
@@ -55,10 +55,17 @@ export function loadEnv(env: NodeJS.ProcessEnv = process.env): ServerEnv {
     problems.push(`PROXY_SHARED_SECRET must be a random secret of at least ${MIN_PROXY_SECRET_LENGTH} characters.`);
   }
 
-  let port = 5000;
+  let port: number | string = 5000;
   if (env.PORT) {
-    port = Number(env.PORT);
-    if (!Number.isInteger(port) || port < 1 || port > 65535) problems.push("PORT must be an integer between 1 and 65535.");
+    const num = Number(env.PORT);
+    if (Number.isInteger(num) && num >= 1 && num <= 65535) {
+      port = num;
+    } else if (typeof env.PORT === "string" && env.PORT.trim().length > 0) {
+      // Support Unix domain sockets or named pipes passed by Phusion Passenger / hosting platforms
+      port = env.PORT.trim();
+    } else {
+      problems.push("PORT must be an integer between 1 and 65535 or a valid socket path.");
+    }
   }
 
   if (problems.length > 0) throw new EnvError(problems);
