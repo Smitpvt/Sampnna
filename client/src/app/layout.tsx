@@ -88,6 +88,9 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  verification: {
+    google: ["google6a191f5ba14becc7", "google6a191f5ba14becc7.html"],
+  },
 };
 
 export const viewport: Viewport = {
