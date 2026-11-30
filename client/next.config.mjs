@@ -24,17 +24,17 @@ const imageHosts = remotePatterns.map((p) => `https://${p.hostname}`).join(" ");
 
 /**
  * Static CSP (no nonces, so pages stay statically rendered / ISR). Inline scripts
- * are needed for Next.js hydration; 'unsafe-eval' only in development. The only
- * third-party content is the Google Maps embed iframe.
+ * are needed for Next.js hydration; 'unsafe-eval' only in development. Third-party
+ * content includes Google Maps embed iframe, GTM, and GA4 telemetry.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${imageHosts ? ` ${imageHosts}` : ""}`,
+  `img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com${imageHosts ? ` ${imageHosts}` : ""}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
-  "frame-src https://www.google.com",
+  `connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com${isDev ? " ws: wss:" : ""}`,
+  "frame-src https://www.google.com https://www.googletagmanager.com https://tagassistant.google.com",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -47,7 +47,7 @@ const securityHeaders = [
   // Browsers ignore HSTS over plain HTTP (local dev). No includeSubDomains/preload:
   // those affect every subdomain and are hard to undo, so they need a separate decision.
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
-  { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
