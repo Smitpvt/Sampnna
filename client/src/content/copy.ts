@@ -5,7 +5,7 @@
  */
 export const copy = {
   hero: {
-    eyebrow: "A taste of the Konkan · Chaul, Alibaug",
+    eyebrow: "A taste of the Konkan",
     heading: "Sampann",
     body: "Where the warmth of Maharashtrian hospitality meets the flavours of the coast. Discover Indian, Tandoor, Oriental and Continental favourites, thoughtfully brought together at Sampann.",
   },
@@ -13,10 +13,10 @@ export const copy = {
     eyebrow: "What is Sampann?",
     word: "संपन्न",
     pronunciation: "sam·pann",
-    heading: "A Place for Good Food & Good Times in Chaul.",
+    heading: "A Place for Good Food & Good Times.",
     body: [
-      "Sampann means being समृद्ध and भरभरून जगणं. For us, it’s about serving good food, bringing families together, and making every visit feel special.",
-      "Set along the coastal Alibag-Revadanda road in Chaul, our kitchen brings together fresh Konkani seafood, Maharashtrian favourites, and tandoor classics. Come for the flavours, stay for the warmth, and leave with a smile.",
+      "Sampann means being समृद्ध and भरभरून जगणं. For us, it’s about serving good food, bringing people together, and making every visit feel special.",
+      "From Maharashtrian favourites and Konkani seafood to tandoor dishes and more, there’s something for everyone at our table. Come for the food, stay for the warmth, and leave with a smile.",
     ],
     cta: "Our Story",
   },
