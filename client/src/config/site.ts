@@ -38,7 +38,7 @@ export const site = {
   /** From the menu: "We also host". */
   events: ["Banquet Hall", "Party Order", "Engagement", "Wedding", "Birthday"],
   /** From the menu's welcome page. */
-  cuisines: ["Indian", "Tandoor", "Oriental", "Continental", "Konkan"],
+  cuisines: ["Indian", "Tandoor", "Oriental", "Continental", "Konkan", "Seafood"],
   gstNote: "All prices in ₹. 5% GST applicable.",
   /** Directions and transit accessibility */
   directions: {

@@ -143,6 +143,7 @@ export function Hero({ backdrops }: Props) {
             </p>
             <h1
               id="hero-title"
+              aria-label="Sampann — Restaurant in Chaul, Alibaug"
               className="mt-[2.75svh] text-[clamp(2.75rem,11.5vw,3.25rem)] font-[340] leading-none tracking-[0.015em] [font-variation-settings:'SOFT'_30,'WONK'_0,'opsz'_144] sm:mt-4 sm:text-[clamp(4.25rem,1.8rem+8.6vw,9.5rem)] md:mt-6"
             >
               <span className="block overflow-hidden pb-[0.1em]">
