@@ -10,6 +10,12 @@ import { addDays, formatSlot, reservationSlots, restaurantNow } from "@/lib/time
 import { fieldErrors, reservationSchema, type FieldErrors } from "@/lib/validation";
 import { tableEnquiryMessage, whatsappUrl } from "@/lib/whatsapp";
 
+declare global {
+  interface Window {
+    dataLayer?: Record<string, unknown>[];
+  }
+}
+
 const SLOTS = reservationSlots();
 const GUESTS = Array.from({ length: rules.maxGuests }, (_, i) => i + 1);
 
@@ -68,6 +74,15 @@ export function ReservationForm() {
 
     // Opened in the click itself, so pop-up blockers allow it; phones hand it to the WhatsApp app.
     const url = whatsappUrl(tableEnquiryMessage(values));
+    if (typeof window !== "undefined") {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "whatsapp_click",
+        link_url: `https://wa.me/${site.whatsapp}`,
+        page_path: window.location.pathname,
+        link_type: "reservation_form",
+      });
+    }
     window.open(url, "_blank", "noopener");
     setStatus({ kind: "success", url });
     setValues(empty);
