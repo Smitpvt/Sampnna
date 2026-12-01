@@ -18,17 +18,25 @@ import type { CategoryDTO } from "@/types/content";
 
 export const revalidate = 3600;
 
+const homeTitle = "Sampann Resort & Multi-Cuisine Restaurant in Chaul, Alibag";
+const homeDescription =
+  "Dine at Sampann in Chaul, Alibaug. Enjoy authentic Konkani seafood, Indian, Tandoor & multi-cuisine favourites in a serene setting. Reserve your table today.";
+
 export const metadata: Metadata = {
-  title: "Sampann · Family & Seafood Restaurant in Chaul, Alibaug",
-  description:
-    "Dine at Sampann in Chaul, Alibaug. Enjoy authentic Konkani seafood, Indian, Tandoor & multi-cuisine favourites in a serene setting. Reserve your table today.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Sampann · Family & Seafood Restaurant in Chaul, Alibaug",
-    description:
-      "Dine at Sampann in Chaul, Alibaug. Enjoy authentic Konkani seafood, Indian, Tandoor & multi-cuisine favourites in a serene setting. Reserve your table today.",
+    title: { absolute: homeTitle },
+    description: homeDescription,
     url: "/",
     images: [{ url: "/images/og/dining-room-arches.jpg", width: 1200, height: 630, alt: "Sampann Resort & Restaurant in Chaul, Alibaug" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: { absolute: homeTitle },
+    description: homeDescription,
+    images: ["/images/og/dining-room-arches.jpg"],
   },
 };
 
