@@ -42,7 +42,12 @@ function getFallbackMenu(): CategoryDTO[] {
         isFeatured: Boolean(d.featured),
         categorySlug: c.slug,
         categoryName: c.name,
-        isVegetarian: null,
+        isVegetarian:
+          d.tags?.includes("veg") && !d.tags?.includes("non-veg")
+            ? true
+            : d.tags?.includes("non-veg") && !d.tags?.includes("veg")
+              ? false
+              : null,
       };
     });
 

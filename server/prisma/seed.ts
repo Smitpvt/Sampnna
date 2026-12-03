@@ -70,6 +70,12 @@ async function seedMenu() {
         allergens: d.allergens ?? [],
         isFeatured: d.featured ?? false,
         isAvailable: true,
+        isVegetarian:
+          d.tags?.includes("veg") && !d.tags?.includes("non-veg")
+            ? true
+            : d.tags?.includes("non-veg") && !d.tags?.includes("veg")
+              ? false
+              : null,
         displayOrder: di,
       };
       const dish = await prisma.dish.upsert({ where: { slug }, create: { slug, ...data }, update: data });

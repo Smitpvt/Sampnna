@@ -11,6 +11,8 @@ export const ALLERGEN_GUIDE = {
   Ce: "Celery",
   F: "Fish",
   C: "Crustaceans",
+  Mo: "Molluscs",
+  Co: "Cocoa",
 } as const;
 
 export type AllergenCode = keyof typeof ALLERGEN_GUIDE;
