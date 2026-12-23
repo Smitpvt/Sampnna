@@ -10,10 +10,10 @@
 import { site } from "@/config/site";
 
 export const GOOGLE_RATING = {
-  rating: 4.7,
+  rating: 4.8,
   /** Shown with a "+" — the listing's total at the time it was checked. */
-  reviewCount: 291,
-  checked: "2026-10",
+  reviewCount: 370,
+  checked: "2026-12",
 } as const;
 
 /**
